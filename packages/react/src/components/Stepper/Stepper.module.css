@@ -1,0 +1,128 @@
+/* Stepper — Figma "Stepper" (2029:789): 32px circles, 2px connector, gap 12, title Text sm/Medium, description Text sm/Regular. */
+
+.stepper {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-family);
+}
+.stepper[data-orientation='vertical'] {
+  flex-direction: column;
+}
+
+.step {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-12);
+}
+.stepper[data-orientation='vertical'] .step {
+  flex-direction: row;
+  gap: var(--spacing-spacing-12);
+}
+
+.marker {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-spacing-8);
+}
+.stepper[data-orientation='vertical'] .marker {
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--stepper-border-upcoming);
+  background: var(--stepper-background-upcoming);
+  color: var(--stepper-text-number-upcoming);
+  font-size: var(--font-size-text-text-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.step[data-state='current'] .dot {
+  border: 2px solid var(--stepper-border-current);
+  background: var(--stepper-background-current);
+  color: var(--stepper-text-number-current);
+}
+.step[data-state='complete'] .dot {
+  border-color: var(--stepper-background-completed);
+  background: var(--stepper-background-completed);
+  color: var(--stepper-icon-check);
+}
+
+.connector {
+  flex: 1;
+  height: 2px;
+  min-width: 16px;
+  border-radius: 999px;
+  background: var(--stepper-color-connector);
+}
+.step[data-state='complete'] .connector {
+  background: var(--stepper-color-connector-completed);
+}
+.stepper[data-orientation='vertical'] .connector {
+  width: 2px;
+  height: auto;
+  min-height: 24px;
+}
+
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-2);
+  padding-inline-end: var(--spacing-spacing-16);
+}
+.stepper[data-orientation='vertical'] .texts {
+  padding-bottom: var(--spacing-spacing-24);
+}
+.title {
+  color: var(--stepper-text-title);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  font-weight: 500;
+}
+.step[data-state='upcoming'] .title {
+  color: var(--stepper-text-title-upcoming);
+}
+.description {
+  color: var(--stepper-text-description);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .stepper[data-orientation='horizontal'] {
+    flex-direction: column;
+  }
+  .stepper[data-orientation='horizontal'] .step {
+    flex-direction: row;
+  }
+  .stepper[data-orientation='horizontal'] .marker {
+    flex-direction: column;
+    align-self: stretch;
+  }
+  .stepper[data-orientation='horizontal'] .connector {
+    width: 2px;
+    height: auto;
+    min-height: 24px;
+  }
+  .stepper[data-orientation='horizontal'] .texts {
+    padding-bottom: var(--spacing-spacing-24);
+  }
+}

@@ -1,0 +1,67 @@
+/* OTP Input — Figma "OTP Input" (2027:270): boxes 48×56 r6 g8, digit Text xl/Medium, label Text sm/Medium. */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-spacing-8);
+  font-family: var(--font-family);
+}
+.label {
+  color: var(--otp-input-text-label);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  font-weight: 500;
+}
+.boxes {
+  display: flex;
+  gap: var(--spacing-spacing-8);
+}
+.box {
+  width: 48px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid var(--otp-input-border-default);
+  border-radius: var(--radius-radius-6);
+  background: var(--otp-input-background-digit);
+  color: var(--otp-input-text-digit);
+  caret-color: var(--otp-input-color-caret);
+  font-family: var(--font-family);
+  font-size: var(--font-size-text-text-xl);
+  line-height: var(--line-height-text-text-xl);
+  font-weight: 500;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  transition: border-color 120ms, box-shadow 120ms;
+}
+.box:focus {
+  border-color: var(--otp-input-border-focused);
+  box-shadow: var(--shadow-focus-brand);
+}
+.field[data-invalid] .box {
+  border-color: var(--otp-input-border-error);
+}
+.box:disabled {
+  background: var(--otp-input-background-disabled);
+  color: var(--otp-input-text-disabled);
+  cursor: not-allowed;
+}
+.description,
+.error {
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+}
+.description {
+  color: var(--otp-input-text-helper);
+}
+.error {
+  color: var(--otp-input-text-error);
+}
+
+@media (max-width: 400px) {
+  .box {
+    width: 42px;
+    height: 50px;
+  }
+}

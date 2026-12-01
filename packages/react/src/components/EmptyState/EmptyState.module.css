@@ -1,0 +1,50 @@
+/* Empty State — Figma "Empty State" (2033:648): p32 g16, 64px icon circle, title Text lg/Bold. */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-spacing-16);
+  max-width: 400px;
+  margin-inline: auto;
+  padding: var(--spacing-spacing-32);
+  text-align: center;
+  font-family: var(--font-family);
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--empty-state-background-icon);
+  color: var(--empty-state-icon-default);
+}
+.empty[data-type='error'] .icon {
+  background: var(--empty-state-background-icon-error);
+  color: var(--empty-state-icon-error);
+}
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-4);
+}
+.title {
+  margin: 0;
+  color: var(--empty-state-text-title);
+  font-size: var(--font-size-text-text-lg);
+  line-height: var(--line-height-text-text-lg);
+  font-weight: 700;
+}
+.description {
+  margin: 0;
+  color: var(--empty-state-text-description);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-spacing-12);
+}

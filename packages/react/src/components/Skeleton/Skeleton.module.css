@@ -1,0 +1,48 @@
+/* Skeleton — Figma "Skeleton" (2033:809): card p16 g16 r12, blocks r4, lines 12px g8. */
+
+.block {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-radius-4);
+  background: linear-gradient(90deg, var(--skeleton-background-block) 0%, var(--skeleton-background-block-light) 50%, var(--skeleton-background-block) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+.block[data-light] {
+  background: var(--skeleton-background-block-light);
+}
+:global([dir='rtl']) .block {
+  animation-direction: reverse;
+}
+.circle {
+  border-radius: 50%;
+}
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-8);
+  width: 100%;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-16);
+  padding: var(--spacing-spacing-16);
+  border: 1px solid var(--skeleton-border-card);
+  border-radius: var(--radius-radius-12);
+  background: var(--skeleton-background-card);
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .block {
+    animation: none;
+  }
+}

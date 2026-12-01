@@ -1,0 +1,252 @@
+/* Date Picker — Figma "Date Picker" (402:2824): panel p20 g20 r6 shadow-500; 44px day cells; selected = brand fill. */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-6);
+  width: 100%;
+  font-family: var(--font-family);
+}
+.label {
+  display: inline-flex;
+  gap: var(--spacing-spacing-4);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  font-weight: 500;
+}
+.required {
+  color: var(--color-red-500);
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-spacing-8);
+  min-height: 44px;
+  padding-inline: var(--spacing-spacing-12) var(--spacing-spacing-4);
+  border: 1px solid var(--input-border-default);
+  border-radius: var(--input-radius-6);
+  background: var(--input-background-white);
+  transition: border-color 120ms, box-shadow 120ms;
+}
+.control[data-hovered] {
+  border-color: var(--input-border-function);
+}
+.control[data-focus-within] {
+  border-color: var(--input-border-focused);
+  box-shadow: var(--shadow-focus-brand);
+}
+.field[data-invalid] .control {
+  border-color: var(--input-border-error);
+}
+.field[data-disabled] .control {
+  border-color: var(--input-border-disabled);
+  cursor: not-allowed;
+}
+
+.input {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  color: var(--input-text-black);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.segment {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 24px;
+  justify-content: center;
+  padding: 0 2px;
+  border-radius: var(--radius-radius-2);
+  outline: none;
+}
+.segment[data-type='literal'] {
+  min-width: 0;
+  padding: 0;
+  color: var(--input-text-placeholder);
+}
+.segment[data-placeholder] {
+  color: var(--input-text-placeholder);
+}
+.segment[data-focused] {
+  background: var(--color-background-brand);
+  color: var(--color-text-inverse);
+}
+.segment[data-disabled] {
+  color: var(--input-text-disabled);
+}
+
+.trigger {
+  all: unset;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-radius-4);
+  color: var(--input-icon-secondary-icon);
+  cursor: pointer;
+}
+.trigger[data-hovered] {
+  background: var(--color-background-muted);
+  color: var(--input-icon-black);
+}
+.trigger[data-focus-visible] {
+  box-shadow: var(--shadow-focus-brand);
+}
+.trigger[data-disabled] {
+  color: var(--input-icon-disabled);
+  cursor: not-allowed;
+}
+
+.description,
+.error {
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+}
+.description {
+  color: var(--input-text-helper);
+}
+.error {
+  color: var(--input-text-error-helper);
+}
+.field[data-invalid] .description {
+  display: none;
+}
+
+/* ---------- Calendar ---------- */
+
+.popover {
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-radius-6);
+  background: var(--color-background-surface);
+  box-shadow: var(--shadow-shadow-500);
+  outline: none;
+}
+.popover[data-entering] {
+  animation: pop 120ms ease-out;
+}
+.dialog {
+  padding: var(--spacing-spacing-20);
+  outline: none;
+}
+
+.calendar {
+  font-family: var(--font-family);
+  color: var(--color-text-primary);
+  width: max-content;
+}
+.calHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-spacing-8);
+  padding-bottom: var(--spacing-spacing-16);
+  margin-bottom: var(--spacing-spacing-12);
+  border-bottom: 1px solid var(--color-border-default);
+}
+.heading {
+  margin: 0;
+  font-size: var(--font-size-text-text-md);
+  line-height: var(--line-height-text-text-md);
+  font-weight: 700;
+}
+.navBtn {
+  all: unset;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-radius-6);
+  color: var(--color-icon-primary);
+  cursor: pointer;
+}
+.navBtn[data-hovered] {
+  background: var(--color-background-muted);
+}
+.navBtn[data-focus-visible] {
+  box-shadow: var(--shadow-focus-brand);
+}
+.navBtn[data-disabled] {
+  color: var(--color-icon-disabled);
+  cursor: not-allowed;
+}
+
+.grid {
+  border-collapse: collapse;
+}
+.weekday {
+  width: 44px;
+  height: 36px;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-text-text-xs);
+  line-height: var(--line-height-text-text-xs);
+  font-weight: 500;
+}
+.cell {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-radius-6);
+  color: var(--date-pickers-text-black);
+  font-size: var(--font-size-text-text-sm);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  outline: none;
+}
+.cell[data-outside-month] {
+  display: none;
+}
+.cell[data-hovered] {
+  background: var(--date-pickers-background-selected);
+}
+.cell[data-today]:not([data-selected]) {
+  color: var(--date-pickers-text-primary);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--date-pickers-border-primary);
+}
+.cell[data-selected] {
+  background: var(--date-pickers-background-primary);
+  color: var(--date-pickers-text-white);
+  font-weight: 500;
+}
+.cell[data-focus-visible] {
+  box-shadow: var(--shadow-focus-brand);
+}
+.cell[data-disabled],
+.cell[data-unavailable] {
+  color: var(--date-pickers-text-disabled);
+  cursor: not-allowed;
+  background: none;
+}
+.cell[data-unavailable] {
+  text-decoration: line-through;
+}
+.cell[data-invalid] {
+  background: var(--color-background-error);
+  color: var(--color-text-inverse);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (max-width: 400px) {
+  .weekday,
+  .cell {
+    width: 38px;
+  }
+  .cell {
+    height: 38px;
+  }
+  .dialog {
+    padding: var(--spacing-spacing-12);
+  }
+}

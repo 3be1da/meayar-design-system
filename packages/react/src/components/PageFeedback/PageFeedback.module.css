@@ -1,0 +1,132 @@
+/* Page Feedback — Figma (2035:423): 1040w p16/24 g16 r8, bg Neutral/25, border subtle. Question Text md/Medium.
+   Yes/No 32h p6/12 r6 outlined. Form p24, Submit/Cancel small. Thanks: 24px success icon + Text md. */
+
+.box {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid var(--page-feedback-border-default);
+  border-radius: var(--radius-radius-8);
+  background: var(--page-feedback-background-default);
+  font-family: var(--font-family);
+  color: var(--page-feedback-text-body);
+}
+.question {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-spacing-12) var(--spacing-spacing-16);
+  padding: var(--spacing-spacing-16) var(--spacing-spacing-24);
+}
+.ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-spacing-12) var(--spacing-spacing-16);
+}
+.questionText {
+  margin: 0;
+  color: var(--page-feedback-text-question);
+  font-size: var(--font-size-text-text-md);
+  line-height: var(--line-height-text-text-md);
+  font-weight: 500;
+}
+.answers {
+  display: flex;
+  gap: var(--spacing-spacing-12);
+}
+.answer {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 36px;
+  padding: var(--spacing-spacing-6) var(--spacing-spacing-12);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-radius-6);
+  background: var(--color-background-surface);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-text-text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+.answer[data-hovered] {
+  background: var(--color-background-muted);
+}
+.answer[data-focus-visible] {
+  box-shadow: var(--shadow-focus-brand);
+}
+.answer[data-disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+.report {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-spacing-4);
+  color: var(--color-text-brand);
+  font-size: var(--font-size-text-text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--radius-radius-2);
+  outline: none;
+  cursor: pointer;
+}
+.report[data-hovered] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.report[data-focus-visible] {
+  box-shadow: var(--shadow-focus-brand);
+}
+
+.form {
+  padding: var(--spacing-spacing-24);
+}
+.formInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-24);
+}
+.formTitle {
+  color: var(--page-feedback-text-question);
+  font-size: var(--font-size-text-text-md);
+  font-weight: 500;
+  outline: none;
+}
+.comment {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-4);
+  max-width: 520px;
+}
+.counter {
+  align-self: flex-end;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-text-text-xs);
+}
+.counter[data-low] {
+  color: var(--color-text-error);
+}
+.actions {
+  display: flex;
+  gap: var(--spacing-spacing-12);
+}
+
+.thanks {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-spacing-12);
+  padding: var(--spacing-spacing-16) var(--spacing-spacing-24);
+}
+.success {
+  flex-shrink: 0;
+  color: var(--page-feedback-icon-success);
+}
+.thanksText {
+  margin: 0;
+  color: var(--page-feedback-text-question);
+  font-size: var(--font-size-text-text-md);
+  outline: none;
+}

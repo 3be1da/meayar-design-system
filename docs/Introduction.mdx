@@ -1,0 +1,38 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="مقدمة" />
+
+<div dir="rtl" style={{ fontFamily: 'var(--font-family)' }}>
+
+# معيار — نظام التصميم
+
+مكتبة مكونات React مبنية من ملف فيجما **Foundations - MEAYAR**. كل لون ومسافة وخط في المكونات يأتي من التوكنز، وأسماء متغيرات CSS هي نفسها التي تظهر في Dev Mode بفيجما.
+
+## أدوات الشريط العلوي
+
+- **Direction** — بدّل بين العربية (RTL) والإنجليزية (LTR). كل المكونات تنعكس تلقائياً.
+- **Theme** — الوضع الفاتح والداكن من مجموعة Semantic.
+- **Font** — خط itf Qomra Arabic أو IBM Plex Sans Arabic.
+- تبويب **Accessibility** أسفل كل قصة يفحص التباين والأدوار تلقائياً.
+
+## البدء
+
+```tsx
+import '@meayar/tokens/fonts.css';
+import '@meayar/tokens/tokens.css';
+import '@meayar/react/styles.css';
+import { MeayarProvider, Button } from '@meayar/react';
+
+<MeayarProvider locale="ar-SA" theme="light">
+  <Button>إرسال</Button>
+</MeayarProvider>
+```
+
+## قواعد عامة
+
+- **لا تمرّر اتجاهاً للمكونات.** الاتجاه يأتي من `MeayarProvider`.
+- **استخدم `iconStart` و`iconEnd`** بدل يسار ويمين.
+- **لا تستخدم ألواناً ثابتة** في التطبيق. استخدم `var(--color-…)` أو `vars` من `@meayar/tokens`.
+- **الأيقونات** من `@remixicon/react`، وهي نفس مكتبة الأيقونات في فيجما.
+
+</div>

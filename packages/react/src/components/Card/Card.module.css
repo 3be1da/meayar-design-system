@@ -1,0 +1,144 @@
+/* Card — Figma "Card" (357:1610): p20 g16 r8, image r6, 56px icon square r4, title Text lg/Bold, description Text sm/Regular. */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-16);
+  padding: var(--spacing-spacing-20);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-radius-8);
+  background: var(--color-background-surface);
+  font-family: var(--font-family);
+  color: var(--color-text-primary);
+  transition: border-color 150ms, box-shadow 150ms;
+}
+.card[data-orientation='horizontal'] {
+  flex-direction: row;
+  align-items: flex-start;
+}
+.card[data-interactive]:hover {
+  border-color: var(--service-card-border-hover);
+  box-shadow: var(--shadow-shadow-200);
+}
+.card[data-interactive]:focus-within {
+  border-color: var(--card-border-focused);
+  box-shadow: var(--shadow-focus-brand);
+}
+.card[data-disabled] {
+  background: var(--card-background-disabled);
+  border-color: var(--card-border-disabled);
+  color: var(--card-text-disabled);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-radius-6);
+  background: var(--color-background-muted);
+}
+.card[data-orientation='horizontal'] .image {
+  width: 40%;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-12);
+  min-width: 0;
+  flex: 1;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-radius-4);
+  background: var(--service-card-background-icon);
+  color: var(--service-card-icon-default);
+}
+.card[data-disabled] .icon {
+  background: var(--card-icon-background-disabled);
+  color: var(--card-icon-disabled);
+}
+
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-8);
+}
+.title {
+  margin: 0;
+  font-size: var(--font-size-text-text-lg);
+  line-height: var(--line-height-text-text-lg);
+  font-weight: 700;
+}
+.link {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+/* The title link covers the whole card */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.description {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+}
+.card[data-disabled] .description {
+  color: var(--card-text-disabled);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-spacing-8) var(--spacing-spacing-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-spacing-8);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-text-text-sm);
+}
+.meta svg {
+  color: var(--color-icon-secondary);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-spacing-8);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-spacing-12);
+  margin-top: var(--spacing-spacing-4);
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 520px) {
+  .card[data-orientation='horizontal'] {
+    flex-direction: column;
+  }
+  .card[data-orientation='horizontal'] .image {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+  }
+}

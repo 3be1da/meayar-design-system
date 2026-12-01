@@ -1,0 +1,235 @@
+/*
+ * Form Control — Figma "Form Control" (401:2928) and "Form Control / Control Only" (401:2909).
+ * Control 16px next to a label (24px stand-alone) · gap 12 · heading Text md/Bold · description Text sm/Medium.
+ * Unchecked: surface + Neutral/300 1.5px border. Checked: brand fill (Primary-SY/400).
+ */
+
+.control {
+  --_size: 16px;
+  --_radius: 2.67px;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--spacing-spacing-12);
+  font-family: var(--font-family);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.control[data-size='md'] {
+  --_size: 24px;
+  --_radius: 4px;
+}
+
+.control[data-disabled] {
+  cursor: not-allowed;
+}
+
+.texts {
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  font-size: var(--font-size-text-text-md);
+  line-height: var(--line-height-text-text-md);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.description {
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+}
+
+.control[data-disabled] .heading,
+.control[data-disabled] .description {
+  color: var(--color-text-disabled);
+}
+
+/* The control sits on the first line of the label (24px line height) */
+.box,
+.track {
+  flex-shrink: 0;
+  margin-block: calc((var(--line-height-text-text-md) - var(--_size)) / 2);
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.texts:empty {
+  display: none;
+}
+
+/* ---------- Checkbox & radio box ---------- */
+
+.box {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--_size);
+  height: var(--_size);
+  border: 1.5px solid var(--color-neutral-300);
+  background: var(--color-background-surface);
+}
+
+.checkbox {
+  border-radius: var(--_radius);
+}
+
+.radio {
+  border-radius: 50%;
+}
+
+.control[data-hovered] .box {
+  border-color: var(--color-border-strong);
+}
+
+.control[data-focus-visible] .box,
+.control[data-focus-visible] .track {
+  box-shadow: var(--shadow-focus-brand);
+}
+
+.mark {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--color-base-white);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.control[data-selected] .checkbox,
+.control[data-indeterminate] .checkbox {
+  background: var(--color-background-brand);
+  border-color: var(--color-background-brand);
+}
+
+.control[data-selected] .mark,
+.control[data-indeterminate] .mark {
+  opacity: 1;
+}
+
+.control[data-selected] .radio {
+  border-color: var(--color-background-brand);
+}
+
+.radio::after {
+  content: '';
+  width: 50%;
+  height: 50%;
+  border-radius: 50%;
+  background: var(--color-background-brand);
+  transform: scale(0);
+  transition: transform 120ms ease;
+}
+
+.control[data-selected] .radio::after {
+  transform: scale(1);
+}
+
+.control[data-disabled] .box {
+  background: var(--color-background-disabled);
+  border-color: var(--color-border-default);
+}
+.control[data-disabled][data-selected] .checkbox,
+.control[data-disabled][data-indeterminate] .checkbox {
+  background: var(--color-neutral-300);
+  border-color: var(--color-neutral-300);
+}
+.control[data-disabled][data-selected] .radio::after {
+  background: var(--color-neutral-300);
+}
+
+.control[data-invalid] .box {
+  border-color: var(--color-border-error);
+}
+
+/* ---------- Switch (39 × 24, knob 21) ---------- */
+
+.track {
+  --_size: 24px;
+  position: relative;
+  display: inline-block;
+  width: 39px;
+  height: 24px;
+  border-radius: var(--radius-radius-full);
+  background: var(--color-border-default);
+}
+
+.knob {
+  position: absolute;
+  top: 1.5px;
+  inset-inline-start: 1.5px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--color-base-white);
+  box-shadow: var(--shadow-shadow-100);
+  transition: inset-inline-start 150ms ease;
+}
+
+.control[data-selected] .track {
+  background: var(--color-background-brand);
+}
+
+.control[data-selected] .knob {
+  inset-inline-start: calc(39px - 21px - 1.5px);
+}
+
+.control[data-disabled] .track {
+  background: var(--color-background-disabled);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knob,
+  .radio::after {
+    transition: none;
+  }
+}
+
+/* ---------- Groups ---------- */
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-8);
+  font-family: var(--font-family);
+}
+
+.groupLabel {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  font-weight: 500;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-12);
+}
+
+.items[data-orientation='horizontal'] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--spacing-spacing-24);
+}
+
+.groupDescription {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+}
+
+.error {
+  color: var(--color-text-error);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+}

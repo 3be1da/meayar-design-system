@@ -1,0 +1,30 @@
+{
+  "name": "meayar-design-system",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "build": "pnpm -r --filter @meayar/tokens --filter @meayar/react run build",
+    "tokens": "pnpm --filter @meayar/tokens run build",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static",
+    "test": "pnpm --filter @meayar/react run test",
+    "typecheck": "pnpm --filter @meayar/react run typecheck",
+    "docs": "pnpm --filter @meayar/tokens build && pnpm --filter @meayar/docs dev",
+    "docs:build": "pnpm --filter @meayar/tokens build && pnpm --filter @meayar/docs build"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^10.0.0",
+    "@storybook/addon-docs": "^10.0.0",
+    "@storybook/react-vite": "^10.0.0",
+    "@fontsource/ibm-plex-sans-arabic": "^5.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "storybook": "^10.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0",
+    "@meayar/tokens": "workspace:*",
+    "@meayar/react": "workspace:*"
+  }
+}

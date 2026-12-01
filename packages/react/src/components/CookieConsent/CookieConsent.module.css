@@ -1,0 +1,130 @@
+/* Cookie Consent — Figma (2035:605). Card: 400w p24 g16 r12, icon 40 circle Primary-SY/0, title Text md/Medium,
+   body Text sm, buttons 44h. Banner: full width, p16/24, shadow. */
+
+.root {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--spacing-spacing-16);
+  border: 1px solid var(--cookie-consent-border-default);
+  background: var(--cookie-consent-background-default);
+  box-shadow: var(--shadow-shadow-400);
+  font-family: var(--font-family);
+  z-index: 900;
+}
+.root[data-layout='banner'] {
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--spacing-spacing-16) var(--spacing-spacing-24);
+}
+.root[data-layout='card'] {
+  flex-direction: column;
+  width: min(400px, calc(100vw - 32px));
+  padding: var(--spacing-spacing-24);
+  border-radius: var(--radius-radius-12);
+}
+.root[data-position='fixed'][data-layout='banner'] {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  border-width: 1px 0 0;
+  padding-bottom: max(var(--spacing-spacing-16), env(safe-area-inset-bottom, 0px));
+}
+.root[data-position='fixed'][data-layout='card'] {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  inset-inline-start: 16px;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-spacing-12);
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.root[data-layout='card'] .head {
+  flex: none;
+  align-items: center;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--cookie-consent-background-icon);
+  color: var(--cookie-consent-icon-default);
+}
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-4);
+  min-width: 0;
+}
+.title {
+  margin: 0;
+  color: var(--cookie-consent-text-title);
+  font-size: var(--font-size-text-text-md);
+  line-height: var(--line-height-text-text-md);
+  font-weight: 500;
+}
+.body {
+  margin: 0;
+  color: var(--cookie-consent-text-body);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-spacing-16);
+}
+.root[data-layout='card'] .actions {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing-spacing-12);
+}
+.buttons {
+  display: flex;
+  gap: var(--spacing-spacing-12);
+}
+.root[data-layout='card'] .buttons > * {
+  flex: 1;
+}
+.settings {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-spacing-4);
+  align-self: flex-start;
+  color: var(--color-text-brand);
+  font-size: var(--font-size-text-text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--radius-radius-2);
+  outline: none;
+  cursor: pointer;
+}
+.root[data-layout='banner'] .settings {
+  align-self: center;
+}
+.settings[data-hovered] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.settings[data-focus-visible] {
+  box-shadow: var(--shadow-focus-brand);
+}
+
+@media (max-width: 600px) {
+  .root[data-layout='banner'] .buttons {
+    width: 100%;
+  }
+  .root[data-layout='banner'] .buttons > * {
+    flex: 1;
+  }
+}

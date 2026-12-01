@@ -1,0 +1,24 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+  <body style="font: 13px system-ui, sans-serif; margin: 16px">
+    <h3 style="margin: 0 0 8px">تصدير توكنز MEAYAR</h3>
+    <p style="margin: 0 0 12px; color: #555">نزّل الملفات وضعها في <code>packages/tokens/src</code> ثم شغّل <code>pnpm tokens</code>.</p>
+    <div id="list"></div>
+    <button id="close" style="margin-top: 12px">إغلاق</button>
+    <script>
+      onmessage = (e) => {
+        const { files } = e.data.pluginMessage;
+        const list = document.getElementById('list');
+        for (const [name, content] of Object.entries(files)) {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
+          a.download = name;
+          a.textContent = '⬇ ' + name;
+          a.style.cssText = 'display:block;margin:4px 0';
+          list.appendChild(a);
+        }
+      };
+      document.getElementById('close').onclick = () => parent.postMessage({ pluginMessage: 'close' }, '*');
+    </script>
+  </body>
+</html>

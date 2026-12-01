@@ -1,0 +1,97 @@
+/* Pagination — Figma "Pagination" (575:7385): 40px buttons r6, Text md/Regular, gap 16 / 4; active = brand fill. */
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-spacing-16);
+  font-family: var(--font-family);
+}
+
+.btn {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-spacing-4);
+  height: 40px;
+  border-radius: var(--radius-radius-6);
+  color: var(--pagination-text-label);
+  font-size: var(--font-size-text-text-md);
+  line-height: var(--line-height-text-text-md);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 120ms, color 120ms;
+}
+.btn[data-hovered] {
+  background: var(--pagination-background-page-number-hover);
+}
+.btn[data-focus-visible] {
+  box-shadow: var(--shadow-focus-brand);
+}
+.btn[data-disabled] {
+  color: var(--pagination-text-disabled);
+  cursor: not-allowed;
+  background: none;
+}
+
+.step {
+  padding-inline: var(--spacing-spacing-12);
+}
+.step svg {
+  color: var(--pagination-icon-arrow);
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-spacing-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.num {
+  min-width: 40px;
+  padding-inline: var(--spacing-spacing-8);
+}
+.num[aria-current='page'] {
+  background: var(--pagination-background-page-number-active);
+  color: var(--pagination-text-white);
+  font-weight: 500;
+}
+.gap {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  color: var(--pagination-text-label);
+}
+
+.minimal {
+  color: var(--pagination-text-label);
+  font-size: var(--font-size-text-text-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary {
+  margin-inline-start: auto;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-text-text-sm);
+}
+
+@media (max-width: 600px) {
+  .nav[data-variant='default'] .stepText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .nav {
+    gap: var(--spacing-spacing-8);
+  }
+  .summary {
+    width: 100%;
+    margin: 0;
+  }
+}

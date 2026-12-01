@@ -1,0 +1,30 @@
+# MEAYAR docs — build and run with one command:
+#
+#   docker compose up -d
+#
+# Settings come from .env (copy example.env). Every setting has a default, so .env is optional.
+
+name: meayar
+
+services:
+  docs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        DOCS_TARGET: ${DOCS_TARGET:-auto}
+        NODE_VERSION: ${NODE_VERSION:-22}
+        NGINX_VERSION: ${NGINX_VERSION:-stable}
+    image: ${IMAGE_NAME:-meayar-docs}:${IMAGE_TAG:-latest}
+    ports:
+      - "${APP_BIND:-0.0.0.0}:${APP_PORT:-8080}:8080"
+    restart: unless-stopped
+    # Static files only: the container needs no writable disk except nginx's temp files.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # Health check: defined in the Dockerfile (GET /healthz)

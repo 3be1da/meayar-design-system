@@ -1,0 +1,154 @@
+/* Navbar — Figma Header nav row (550:17689): items Text sm, g24 (we use g4 + item padding), chevron 16. Navbar tokens. */
+
+.nav {
+  --_bg: var(--navbar-background-default);
+  --_fg: var(--navbar-text-item);
+  --_fg-hover: var(--navbar-text-item-hover);
+  --_fg-active: var(--navbar-text-item-active);
+  --_hover: var(--navbar-background-item-hover);
+  --_indicator: var(--navbar-color-indicator);
+  font-family: var(--font-family);
+}
+.nav[data-tone='brand'] {
+  --_bg: transparent;
+  --_fg: var(--color-base-white);
+  --_fg-hover: var(--color-base-white);
+  --_fg-active: var(--color-base-white);
+  --_hover: rgb(255 255 255 / 0.1);
+  --_indicator: var(--color-secondary-sy-400);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-spacing-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.li,
+.sub {
+  position: relative;
+}
+
+.item {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-spacing-4);
+  min-height: 40px;
+  padding: 0 var(--spacing-spacing-10);
+  border-radius: var(--radius-radius-4);
+  color: var(--_fg);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.item[data-hovered] {
+  color: var(--_fg-hover);
+  background: var(--_hover);
+}
+.item[data-focus-visible] {
+  box-shadow: var(--shadow-focus-brand);
+}
+.item[data-current] {
+  color: var(--_fg-active);
+}
+.item[data-current]::after {
+  content: '';
+  position: absolute;
+  inset-inline: var(--spacing-spacing-10);
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--_indicator);
+}
+.chevron {
+  transition: transform 150ms;
+}
+.item[aria-expanded='true'] .chevron,
+.vdisclosure[data-expanded] .chevron {
+  transform: rotate(180deg);
+}
+
+.panel {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 6px);
+  inset-inline-start: 0;
+  min-width: 220px;
+  margin: 0;
+  padding: var(--spacing-spacing-6);
+  list-style: none;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-radius-8);
+  background: var(--color-background-surface);
+  box-shadow: var(--shadow-shadow-400);
+}
+.panel[hidden] {
+  display: none;
+}
+.subItem {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-spacing-8);
+  width: 100%;
+  min-height: 40px;
+  padding: 0 var(--spacing-spacing-12);
+  border-radius: var(--radius-radius-6);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-text-text-sm);
+  cursor: pointer;
+}
+.subItem[data-hovered] { background: var(--color-background-muted); }
+.subItem[data-focus-visible] { box-shadow: inset 0 0 0 2px var(--color-border-focus); }
+.subItem[data-current] {
+  color: var(--color-text-brand);
+  background: var(--color-background-brand-subtle);
+  font-weight: 500;
+}
+
+/* Vertical (mobile drawer) */
+.vlist,
+.vsub {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-family);
+}
+.vsub {
+  padding-inline-start: var(--spacing-spacing-16);
+  margin-top: var(--spacing-spacing-2);
+}
+.vitem {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-spacing-12);
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--spacing-spacing-12);
+  border-radius: var(--radius-radius-6);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-text-text-md);
+  cursor: pointer;
+}
+.vlabel { flex: 1; }
+.vitem[data-hovered] { background: var(--color-background-muted); }
+.vitem[data-focus-visible] { box-shadow: inset 0 0 0 2px var(--color-border-focus); }
+.vitem[data-current] {
+  color: var(--color-text-brand);
+  background: var(--color-background-brand-subtle);
+  font-weight: 500;
+}

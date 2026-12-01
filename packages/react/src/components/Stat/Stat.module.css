@@ -1,0 +1,79 @@
+/* Stat — Figma "Stat" (628:15579): p24 g24 r8, 40px icon r6; overline Text sm/Medium; value Heading 2xs/Bold; badge = secondary tag. */
+
+.stat {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-spacing-24);
+  padding: var(--spacing-spacing-24);
+  border: 1px solid var(--stats-border-black);
+  border-radius: var(--radius-radius-8);
+  background: var(--stats-background-white);
+  font-family: var(--font-family);
+}
+.stat[data-size='sm'] {
+  gap: var(--spacing-spacing-16);
+  padding: var(--spacing-spacing-16);
+}
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-radius-6);
+  background: var(--color-background-brand-subtle);
+  color: var(--stats-icon-primary);
+}
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-spacing-8);
+}
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-4);
+  min-width: 0;
+}
+.label {
+  color: var(--stats-text-overline);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  font-weight: 500;
+}
+.value {
+  color: var(--stats-text-black);
+  font-size: var(--font-size-heading-heading-2xs);
+  line-height: var(--line-height-heading-heading-2xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.stat[data-size='sm'] .value {
+  font-size: var(--font-size-text-text-xl);
+  line-height: var(--line-height-text-text-xl);
+}
+.description {
+  color: var(--stats-text-description);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+}
+.change {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-spacing-2);
+  flex-shrink: 0;
+  padding: 2px var(--spacing-spacing-10);
+  border-radius: var(--radius-radius-4);
+  background: var(--tags-background-red-secondary);
+  color: var(--tags-text-red-secondary-outlined);
+  font-size: var(--font-size-text-text-xs);
+  line-height: var(--line-height-text-text-xs);
+  font-weight: 500;
+}
+.change[data-good] {
+  background: var(--tags-background-green-secondary);
+  color: var(--tags-text-green-secondary-outlined);
+}

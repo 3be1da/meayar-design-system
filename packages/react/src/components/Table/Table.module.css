@@ -1,0 +1,106 @@
+/* Table — Figma "Table" (2034:638): r8 border subtle; header 44px p12/16 Text xs/Medium on subtle bg; rows 64px p12/16 Text sm. */
+
+.wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--table-border-default);
+  border-radius: var(--radius-radius-8);
+  background: var(--table-background-row);
+}
+.table {
+  width: 100%;
+  min-width: 640px; /* below this the wrapper scrolls sideways instead of squashing columns */
+  border-collapse: collapse;
+  font-family: var(--font-family);
+  outline: none;
+}
+.table[data-focus-visible] {
+  box-shadow: inset var(--shadow-focus-brand);
+}
+
+.column {
+  height: 44px;
+  padding: var(--spacing-spacing-12) var(--spacing-spacing-16);
+  background: var(--table-background-header);
+  border-bottom: 1px solid var(--table-border-default);
+  color: var(--table-text-header);
+  font-size: var(--font-size-text-text-xs);
+  line-height: var(--line-height-text-text-xs);
+  font-weight: 500;
+  text-align: start;
+  white-space: nowrap;
+  outline: none;
+}
+.column[data-align='end'] {
+  text-align: end;
+}
+.column[data-allows-sorting] {
+  cursor: pointer;
+}
+.column[data-hovered][data-allows-sorting] {
+  color: var(--color-text-primary);
+}
+.column[data-focus-visible] {
+  box-shadow: inset var(--shadow-focus-brand);
+}
+.columnInner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-spacing-4);
+}
+.sort {
+  color: var(--table-icon-sort);
+}
+.selectCol,
+.selectCell {
+  width: 56px;
+  padding: var(--spacing-spacing-12) var(--spacing-spacing-16);
+  background: var(--table-background-header);
+  border-bottom: 1px solid var(--table-border-default);
+}
+.selectCell {
+  background: transparent;
+}
+
+.row {
+  outline: none;
+  cursor: default;
+  transition: background-color 100ms;
+}
+.row:not(:last-child) .cell,
+.row:not(:last-child) .selectCell {
+  border-bottom: 1px solid var(--table-border-default);
+}
+.row[data-hovered] {
+  background: var(--table-background-row-hover);
+}
+.row[data-selected] {
+  background: var(--color-background-brand-subtle);
+}
+.row[data-focus-visible] {
+  box-shadow: inset var(--shadow-focus-brand);
+}
+.row[data-href] {
+  cursor: pointer;
+}
+
+.cell {
+  height: 64px;
+  padding: var(--spacing-spacing-12) var(--spacing-spacing-16);
+  color: var(--table-text-cell);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  vertical-align: middle;
+  outline: none;
+}
+.cell[data-align='end'] {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.cell[data-focus-visible] {
+  box-shadow: inset var(--shadow-focus-brand);
+}
+
+.body[data-empty] {
+  text-align: center;
+}

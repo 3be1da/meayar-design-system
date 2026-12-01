@@ -1,0 +1,103 @@
+/* Document — Figma "Document" (2034:1015): p16 g16 r8; 48px icon r8 tinted by type; title Text md/Medium; meta Text xs; MD outlined button. */
+
+.doc {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-spacing-16);
+  padding: var(--spacing-spacing-16);
+  border: 1px solid var(--document-border-default);
+  border-radius: var(--radius-radius-8);
+  background: var(--document-background-default);
+  font-family: var(--font-family);
+  transition: border-color 150ms, background-color 150ms;
+}
+.doc:hover {
+  border-color: var(--document-border-hover);
+  background: var(--document-background-hover);
+}
+.doc:focus-within {
+  border-color: var(--document-border-hover);
+  box-shadow: var(--shadow-focus-brand);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-radius-8);
+}
+.doc[data-type='pdf'] .icon { background: var(--document-background-icon-pdf); color: var(--document-icon-pdf); }
+.doc[data-type='word'] .icon { background: var(--document-background-icon-word); color: var(--document-icon-word); }
+.doc[data-type='excel'] .icon { background: var(--document-background-icon-excel); color: var(--document-icon-excel); }
+.doc[data-type='other'] .icon { background: var(--color-background-muted); color: var(--color-icon-secondary); }
+
+.texts {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-4);
+}
+.link {
+  color: var(--document-text-title);
+  text-decoration: none;
+  outline: none;
+}
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.title {
+  font-size: var(--font-size-text-text-md);
+  line-height: var(--line-height-text-text-md);
+  font-weight: 500;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-spacing-8);
+  color: var(--document-text-meta);
+  font-size: var(--font-size-text-text-xs);
+  line-height: var(--line-height-text-text-xs);
+}
+.meta > * + *::before {
+  content: '·';
+  margin-inline-end: var(--spacing-spacing-8);
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-spacing-8);
+  flex-shrink: 0;
+  height: 40px;
+  padding-inline: var(--spacing-spacing-12);
+  border: 1px solid var(--document-border-button);
+  border-radius: var(--radius-radius-6);
+  color: var(--document-icon-download);
+  font-size: var(--font-size-text-text-sm);
+  font-weight: 500;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .actionText {
+    display: none;
+  }
+  .action {
+    width: 40px;
+    justify-content: center;
+    padding: 0;
+  }
+}

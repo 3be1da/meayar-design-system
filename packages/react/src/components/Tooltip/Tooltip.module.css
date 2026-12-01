@@ -1,0 +1,64 @@
+/* Tooltip — Figma "Tooltip" (548:10059): surface, radius 8, padding 12, Shadow/shadow-400, 8px pointer. */
+
+.tooltip {
+  max-width: 320px;
+  padding: var(--spacing-spacing-12);
+  border-radius: var(--radius-radius-8);
+  background: var(--color-background-surface);
+  box-shadow: var(--shadow-shadow-400);
+  font-family: var(--font-family);
+  color: var(--color-text-primary);
+  outline: none;
+}
+
+.tooltip[data-entering] {
+  animation: in 120ms ease-out;
+}
+.tooltip[data-exiting] {
+  animation: in 80ms ease-in reverse;
+}
+
+.title {
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  font-weight: 500;
+}
+
+.description {
+  margin-top: var(--spacing-spacing-4);
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-text-text-xs);
+  line-height: var(--line-height-text-text-xs);
+}
+
+.footer {
+  margin-top: var(--spacing-spacing-12);
+}
+
+.arrow svg {
+  display: block;
+  fill: var(--color-background-surface);
+}
+.arrow[data-placement='bottom'] svg {
+  transform: rotate(180deg);
+}
+.arrow[data-placement='left'] svg {
+  transform: rotate(-90deg);
+}
+.arrow[data-placement='right'] svg {
+  transform: rotate(90deg);
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip[data-entering],
+  .tooltip[data-exiting] {
+    animation: none;
+  }
+}

@@ -1,0 +1,53 @@
+/* Breadcrumb — Figma "Breadcrumb" (399:2537): Text sm, items g2. Active = current page, Inactive = link. */
+
+.nav {
+  font-family: var(--font-family);
+}
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-spacing-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-spacing-4);
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-spacing-4);
+  padding: 2px var(--spacing-spacing-4);
+  border-radius: var(--radius-radius-4);
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  text-decoration: none;
+  outline: none;
+  cursor: pointer;
+}
+.link[data-hovered] {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.link[data-focus-visible] {
+  box-shadow: var(--shadow-focus-brand);
+}
+.link[data-current] {
+  color: var(--color-text-brand);
+  font-weight: 500;
+  cursor: default;
+  text-decoration: none;
+}
+.link[data-disabled]:not([data-current]) {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+.sep {
+  color: var(--color-icon-disabled);
+}

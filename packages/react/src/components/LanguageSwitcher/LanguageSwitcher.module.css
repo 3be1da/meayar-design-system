@@ -1,0 +1,88 @@
+/* Language Switcher — Figma Header (p10/16 r4 h44, on Primary-SY/400) and Footer (outline, r4) language buttons. */
+
+.trigger {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-spacing-8);
+  min-height: 40px;
+  padding: 0 var(--spacing-spacing-12);
+  border: 1px solid transparent;
+  border-radius: var(--radius-radius-4);
+  font-family: var(--font-family);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.trigger[data-variant='outline'] {
+  border-color: var(--color-border-default);
+  background: var(--color-background-surface);
+  color: var(--color-text-primary);
+}
+.trigger[data-variant='ghost'] {
+  color: var(--color-text-primary);
+}
+.trigger[data-variant='brand'] {
+  background: var(--color-primary-sy-400);
+  color: var(--color-base-white);
+}
+.trigger[data-variant='outline'][data-hovered],
+.trigger[data-variant='ghost'][data-hovered] {
+  background: var(--color-background-muted);
+}
+.trigger[data-variant='brand'][data-hovered] {
+  background: var(--color-primary-sy-300);
+}
+.trigger[data-focus-visible] {
+  box-shadow: var(--shadow-focus-brand);
+}
+.trigger[data-icon-only] {
+  width: 40px;
+  padding: 0;
+  justify-content: center;
+}
+.chevron {
+  transition: transform 150ms;
+}
+.trigger[data-pressed] .chevron,
+.trigger[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+
+.popover {
+  min-width: max(180px, var(--trigger-width));
+  border: 1px solid var(--dropdown-menu-border-menu);
+  border-radius: var(--radius-radius-8);
+  background: var(--dropdown-menu-background-menu);
+  box-shadow: var(--shadow-shadow-300);
+  font-family: var(--font-family);
+  outline: none;
+}
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-2);
+  padding: var(--spacing-spacing-4);
+  outline: none;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-spacing-10);
+  min-height: 40px;
+  padding: 0 var(--spacing-spacing-12);
+  border-radius: var(--radius-radius-4);
+  color: var(--dropdown-menu-text-item);
+  font-size: var(--font-size-text-text-sm);
+  cursor: pointer;
+  outline: none;
+}
+.item[data-focused] { background: var(--dropdown-menu-background-item-hover); }
+.item[data-focus-visible] { box-shadow: inset 0 0 0 2px var(--color-border-focus); }
+.item[data-selected] { font-weight: 500; }
+.itemLabel { flex: 1; }
+.check { color: var(--color-icon-brand); }
+.flag { display: inline-flex; }

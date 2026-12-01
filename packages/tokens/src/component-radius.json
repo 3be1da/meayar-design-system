@@ -1,0 +1,13 @@
+{
+  "$description": "Figma collection 'Component Radius'. Single mode.",
+  "modes": ["Value"],
+  "vars": {
+    "Button/radius-0": ["F", "P:Radius/radius-0"],
+    "Button/radius-4": ["F", "P:Radius/radius-4"],
+    "Button/radius-6": ["F", "P:Radius/radius-6"],
+    "Button/radius-10": ["F", "P:Radius/radius-10"],
+    "Button/radius-12": ["F", "P:Radius/radius-12"],
+    "Input/radius-6": ["F", "P:Radius/radius-6"],
+    "Input/radius-10": ["F", "P:Radius/radius-10"]
+  }
+}

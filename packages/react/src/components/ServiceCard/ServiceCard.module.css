@@ -1,0 +1,128 @@
+/* Service Card — Figma "Service Card" (2034:1265): p24 g16 r8; 48px icon r8; title Text lg/Bold; meta Text xs icons 16; divider. */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-16);
+  padding: var(--spacing-spacing-24);
+  border: 1px solid var(--service-card-border-default);
+  border-radius: var(--radius-radius-8);
+  background: var(--service-card-background-default);
+  font-family: var(--font-family);
+  transition: border-color 150ms, box-shadow 150ms;
+}
+.card[data-interactive]:hover {
+  border-color: var(--service-card-border-hover);
+  box-shadow: var(--shadow-shadow-200);
+}
+.card[data-interactive]:focus-within {
+  border-color: var(--service-card-border-hover);
+  box-shadow: var(--shadow-focus-brand);
+}
+.card[data-disabled] {
+  background: var(--service-card-background-disabled);
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-spacing-12);
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-radius-8);
+  background: var(--service-card-background-icon);
+  color: var(--service-card-icon-default);
+}
+.card[data-disabled] .icon {
+  background: var(--card-icon-background-disabled);
+  color: var(--card-icon-disabled);
+}
+.category {
+  padding: 0 var(--spacing-spacing-8);
+  border-radius: var(--radius-radius-4);
+  background: var(--tags-background-primary-secondary);
+  color: var(--tags-text-primary-filled);
+  font-size: var(--font-size-text-text-xs);
+  line-height: 20px;
+  white-space: nowrap;
+}
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-8);
+}
+.title {
+  margin: 0;
+  color: var(--service-card-text-title);
+  font-size: var(--font-size-text-text-lg);
+  line-height: var(--line-height-text-text-lg);
+  font-weight: 700;
+}
+.card[data-disabled] .title,
+.card[data-disabled] .description {
+  color: var(--color-text-disabled);
+}
+.link {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.description {
+  margin: 0;
+  color: var(--service-card-text-description);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-spacing-8) var(--spacing-spacing-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-spacing-4);
+  color: var(--service-card-text-meta);
+  font-size: var(--font-size-text-text-xs);
+  line-height: var(--line-height-text-text-xs);
+}
+.meta svg {
+  color: var(--service-card-icon-meta);
+}
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--spacing-spacing-16);
+  border-top: 1px solid var(--service-card-color-divider);
+  color: var(--color-text-brand);
+  font-size: var(--font-size-text-text-sm);
+  font-weight: 500;
+}
+.arrow {
+  transition: transform 150ms;
+}
+:global([dir='ltr']) .arrow {
+  transform: scaleX(-1);
+}
+.card[data-interactive]:hover .arrow {
+  transform: translateX(-3px);
+}
+:global([dir='ltr']) .card[data-interactive]:hover .arrow {
+  transform: scaleX(-1) translateX(-3px);
+}

@@ -1,0 +1,34 @@
+{
+  "name": "@meayar/tokens",
+  "version": "0.1.0",
+  "description": "MEAYAR design tokens — CSS variables, JS map and DTCG JSON generated from Figma.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./text-styles.css": "./dist/text-styles.css",
+    "./fonts.css": "./fonts/fonts.css",
+    "./tokens.dtcg.json": "./dist/tokens.dtcg.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "dist",
+    "fonts",
+    "src"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT"
+}

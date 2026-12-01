@@ -1,0 +1,86 @@
+/* Slider — Figma "Slider" (2027:533): g12, 6px track r999, 20px handle with 2px brand border + shadow-100. */
+
+.slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-12);
+  width: 100%;
+  font-family: var(--font-family);
+}
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-spacing-8);
+}
+.label {
+  color: var(--slider-text-label);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  font-weight: 500;
+}
+.output {
+  color: var(--slider-text-value);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.slider[data-disabled] .label,
+.slider[data-disabled] .output {
+  color: var(--slider-text-disabled);
+}
+
+.track {
+  position: relative;
+  height: 20px;
+  margin-inline: 10px;
+}
+.rail,
+.fill {
+  position: absolute;
+  top: 50%;
+  height: 6px;
+  translate: 0 -50%;
+  border-radius: 999px;
+}
+.rail {
+  inset-inline: -10px;
+  background: var(--slider-background-track);
+}
+.fill {
+  background: var(--slider-background-fill);
+}
+.slider[data-disabled] .fill {
+  background: var(--slider-background-fill-disabled);
+}
+
+.thumb {
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--slider-border-handle);
+  border-radius: 50%;
+  background: var(--slider-background-handle);
+  box-shadow: var(--shadow-shadow-100);
+  cursor: grab;
+  transition: box-shadow 120ms;
+}
+.thumb[data-dragging] {
+  cursor: grabbing;
+}
+.thumb[data-focus-visible] {
+  box-shadow: var(--shadow-focus-brand);
+}
+.thumb[data-disabled] {
+  border-color: var(--slider-border-handle-disabled);
+  cursor: not-allowed;
+}
+
+.range {
+  display: flex;
+  justify-content: space-between;
+  color: var(--slider-text-range);
+  font-size: var(--font-size-text-text-xs);
+  line-height: var(--line-height-text-text-xs);
+}

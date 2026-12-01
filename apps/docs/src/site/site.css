@@ -1,0 +1,102 @@
+/*
+ * MEAYAR docs — global styles.
+ * Layout: a three-column doc shell (nav | article | on-this-page) that mirrors itself for Arabic.
+ * Every color comes from the design system's own Semantic tokens, so the site is its own showcase.
+ * Docs-only tokens (code surface and syntax colors) are defined here.
+ */
+:root {
+  --docs-code-bg: #04211e;            /* Primary-SY between 500 and 600: the brand's deepest green */
+  --docs-code-fg: #d6e2e0;
+  --docs-code-border: #0d3a34;
+  --docs-code-muted: #7fa39d;
+  --docs-header-bg: color-mix(in srgb, var(--color-background-page) 88%, transparent);
+  --docs-grid: color-mix(in srgb, var(--color-border-subtle) 70%, transparent);
+  --docs-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* sugar-high syntax colors, tuned for the green code surface */
+  --sh-class: #f5c362;
+  --sh-identifier: #d6e2e0;
+  --sh-sign: #7fa39d;
+  --sh-property: #9ed1ff;
+  --sh-entity: #60baad;
+  --sh-jsxliterals: #eae4d7;
+  --sh-string: #c3ff9e;
+  --sh-keyword: #f7a49e;
+  --sh-comment: #7fa39d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --docs-code-bg: #020f0e;
+    --docs-code-border: #12302c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --docs-code-bg: #020f0e;
+  --docs-code-border: #12302c;
+  color-scheme: dark;
+}
+
+html {
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-family);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 60;
+  background: var(--color-background-page);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-background-brand) 25%, transparent);
+}
+
+a {
+  color: inherit;
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--docs-font-mono);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

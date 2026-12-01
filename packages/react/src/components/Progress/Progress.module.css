@@ -1,0 +1,76 @@
+/* Progress — Figma "Progress / Bar" (434:5313): label Text sm/Medium, 4px track r4, value Text sm/Regular. */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-4);
+  width: 100%;
+  font-family: var(--font-family);
+}
+.root[data-variant='circle'] {
+  width: auto;
+  align-items: center;
+  gap: var(--spacing-spacing-8);
+}
+
+.label {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  font-weight: 500;
+}
+.track {
+  position: relative;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--radius-radius-4);
+  background: var(--progress-bar-color-bar-body);
+}
+.fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: var(--radius-radius-4);
+  background: var(--progress-bar-color-bar-primary);
+  transition: width 300ms ease;
+}
+.value {
+  color: var(--progress-bar-text-actual);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.circle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+.circle svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+:global([dir='rtl']) .circle svg {
+  transform: rotate(-90deg) scaleY(-1);
+}
+.circleTrack {
+  stroke: var(--progress-bar-color-bar-body);
+}
+.circleFill {
+  stroke: var(--progress-bar-color-bar-primary);
+  transition: stroke-dashoffset 300ms ease;
+}
+.circleText {
+  position: relative;
+  color: var(--color-text-primary);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill,
+  .circleFill {
+    transition: none;
+  }
+}

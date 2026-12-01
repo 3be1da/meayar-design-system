@@ -1,0 +1,15 @@
+.root {
+  font-family: var(--font-family);
+  font-size: var(--font-size-text-text-md);
+  line-height: var(--line-height-text-text-md);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}

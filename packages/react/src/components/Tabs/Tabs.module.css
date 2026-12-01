@@ -1,0 +1,110 @@
+/* Tabs — Figma "Tabs" (2029:388). Line: gap 24, tab p10/4, 2px indicator. Pill: container p4 g4 r6, tab p8/16 r4. */
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family);
+}
+.tabs[data-orientation='vertical'] {
+  flex-direction: row;
+}
+
+.list {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-spacing-8);
+  flex-shrink: 0;
+  color: var(--tabs-text-default);
+  font-size: var(--font-size-text-text-md);
+  line-height: var(--line-height-text-text-md);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: color 120ms, background-color 120ms;
+}
+.tab svg {
+  color: var(--tabs-icon-default);
+}
+.tab[data-hovered] {
+  color: var(--tabs-text-hover);
+}
+.tab[data-selected] {
+  color: var(--tabs-text-active);
+}
+.tab[data-selected] svg {
+  color: var(--tabs-icon-active);
+}
+.tab[data-disabled] {
+  color: var(--tabs-text-disabled);
+  cursor: not-allowed;
+}
+.tab[data-focus-visible] {
+  box-shadow: var(--shadow-focus-brand);
+  border-radius: var(--radius-radius-4);
+}
+
+/* ---------- Line ---------- */
+.tabs[data-variant='line'] .list {
+  gap: var(--spacing-spacing-24);
+  border-bottom: 1px solid var(--tabs-border-line);
+}
+.tabs[data-variant='line'] .tab {
+  padding-block: var(--spacing-spacing-10);
+  padding-inline: var(--spacing-spacing-4);
+  margin-bottom: -1px;
+}
+.tabs[data-variant='line'] .tab::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: transparent;
+  transition: background-color 150ms;
+}
+.tabs[data-variant='line'] .tab[data-selected]::after {
+  background: var(--tabs-color-indicator);
+}
+
+/* ---------- Pill ---------- */
+.tabs[data-variant='pill'] .list {
+  align-self: flex-start;
+  max-width: 100%;
+  gap: var(--spacing-spacing-4);
+  padding: var(--spacing-spacing-4);
+  border-radius: var(--radius-radius-6);
+  background: var(--tabs-background-pill-container);
+}
+.tabs[data-variant='pill'] .tab {
+  padding-block: var(--spacing-spacing-8);
+  padding-inline: var(--spacing-spacing-16);
+  border-radius: var(--radius-radius-4);
+}
+.tabs[data-variant='pill'] .tab[data-hovered]:not([data-selected]) {
+  background: var(--tabs-background-pill-hover);
+}
+.tabs[data-variant='pill'] .tab[data-selected] {
+  background: var(--tabs-background-pill-active);
+  box-shadow: var(--shadow-shadow-100);
+}
+
+.panel {
+  padding-top: var(--spacing-spacing-16);
+  outline: none;
+}
+.panel[data-focus-visible] {
+  box-shadow: var(--shadow-focus-brand);
+  border-radius: var(--radius-radius-4);
+}

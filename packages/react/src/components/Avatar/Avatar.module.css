@@ -1,0 +1,77 @@
+/* Avatar — Figma "Avatar" (378:3072): radius 6, 1.5px white border, Neutral/50 background, status dot ¼ of size. */
+
+.avatar {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--_size);
+  height: var(--_size);
+  vertical-align: middle;
+}
+
+.inner {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1.5px solid var(--avatars-border-white);
+  border-radius: var(--radius-radius-6);
+  background: var(--avatars-background-primary);
+  color: var(--avatars-text-primary);
+}
+
+.avatar[data-shape='circle'] .inner {
+  border-radius: 50%;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.initials {
+  font-family: var(--font-family);
+  font-weight: 500;
+  line-height: 1;
+  user-select: none;
+}
+
+.avatar[data-size='xs'] .initials { font-size: var(--font-size-text-text-xs); }
+.avatar[data-size='sm'] .initials { font-size: var(--font-size-text-text-sm); }
+.avatar[data-size='md'] .initials { font-size: var(--font-size-text-text-md); }
+.avatar[data-size='lg'] .initials { font-size: var(--font-size-text-text-lg); }
+.avatar[data-size='xl'] .initials { font-size: var(--font-size-text-text-xl); }
+.avatar[data-size='2xl'] .initials { font-size: var(--font-size-heading-heading-2xs); }
+.avatar[data-size='huge'] .initials { font-size: var(--font-size-heading-heading-xs); }
+.avatar[data-size='xhuge'] .initials { font-size: var(--font-size-heading-heading-sm); }
+
+.placeholder {
+  width: 68%;
+  height: 68%;
+  margin-top: 18%;
+  fill: var(--color-gray-300);
+}
+
+.status {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  width: max(6px, calc(var(--_size) / 4));
+  height: max(6px, calc(var(--_size) / 4));
+  border: 1.5px solid var(--avatars-border-white);
+  border-radius: 50%;
+  translate: 15% 15%;
+}
+
+:global([dir='rtl']) .status {
+  translate: -15% 15%;
+}
+
+.status[data-status='online'] {
+  background: var(--color-green-400);
+}
+.status[data-status='offline'] {
+  background: var(--color-gray-300);
+}

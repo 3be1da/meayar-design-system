@@ -1,0 +1,132 @@
+/* Toast — Figma "Toast" (2033:161): 380w, p16 g12 r8, border subtle, shadow-400, 32px icon circle, title Text sm/Medium. */
+
+.region {
+  position: fixed;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-12);
+  width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+  font-family: var(--font-family);
+}
+.region[data-placement^='bottom'] {
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  flex-direction: column-reverse;
+}
+.region[data-placement^='top'] {
+  top: max(16px, env(safe-area-inset-top, 0px));
+}
+.region[data-placement$='end'] {
+  inset-inline-end: 16px;
+}
+.region[data-placement$='start'] {
+  inset-inline-start: 16px;
+}
+.region[data-placement='top'],
+.region[data-placement='bottom'] {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-spacing-12);
+  padding: var(--spacing-spacing-16);
+  border: 1px solid var(--toast-border-default);
+  border-radius: var(--radius-radius-8);
+  background: var(--toast-background-default);
+  box-shadow: var(--shadow-shadow-400);
+  pointer-events: auto;
+  animation: in 200ms ease-out;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+.toast[data-type='success'] .icon { background: var(--toast-background-icon-success); color: var(--toast-icon-success); }
+.toast[data-type='error'] .icon { background: var(--toast-background-icon-error); color: var(--toast-icon-error); }
+.toast[data-type='warning'] .icon { background: var(--toast-background-icon-warning); color: var(--toast-icon-warning); }
+.toast[data-type='info'] .icon { background: var(--toast-background-icon-info); color: var(--toast-icon-info); }
+
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-4);
+}
+.title,
+.description {
+  margin: 0;
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+}
+.title {
+  color: var(--toast-text-title);
+  font-weight: 500;
+}
+.description {
+  color: var(--toast-text-description);
+}
+.action {
+  all: unset;
+  align-self: flex-start;
+  margin-top: var(--spacing-spacing-4);
+  color: var(--toast-text-action);
+  font-size: var(--font-size-text-text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: var(--radius-radius-2);
+}
+.action[data-hovered] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.action[data-focus-visible],
+.close[data-focus-visible] {
+  box-shadow: var(--shadow-focus-brand);
+}
+.close {
+  all: unset;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-radius-4);
+  color: var(--toast-icon-close);
+  cursor: pointer;
+}
+.close[data-hovered] {
+  background: var(--color-background-muted);
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

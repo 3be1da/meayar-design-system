@@ -1,0 +1,30 @@
+{
+  "$description": "Figma collection 'Typography'. Modes: Desktop, Tablet, Mobile. Values are aliases to Primitives (P:).",
+  "modes": ["Desktop", "Tablet", "Mobile"],
+  "vars": {
+    "Font Size/Heading/heading-xl": ["F", "P:Typography/Raw Size/size-86", "P:Typography/Raw Size/size-60", "P:Typography/Raw Size/size-40"],
+    "Font Size/Heading/heading-lg": ["F", "P:Typography/Raw Size/size-72", "P:Typography/Raw Size/size-50", "P:Typography/Raw Size/size-36"],
+    "Font Size/Heading/heading-md": ["F", "P:Typography/Raw Size/size-60", "P:Typography/Raw Size/size-44", "P:Typography/Raw Size/size-32"],
+    "Font Size/Heading/heading-sm": ["F", "P:Typography/Raw Size/size-50", "P:Typography/Raw Size/size-40", "P:Typography/Raw Size/size-28"],
+    "Font Size/Heading/heading-xs": ["F", "P:Typography/Raw Size/size-40", "P:Typography/Raw Size/size-32", "P:Typography/Raw Size/size-24"],
+    "Font Size/Heading/heading-2xs": ["F", "P:Typography/Raw Size/size-32", "P:Typography/Raw Size/size-28", "P:Typography/Raw Size/size-20"],
+    "Font Size/Text/text-xl": ["F", "P:Typography/Raw Size/size-24", "P:Typography/Raw Size/size-20", "P:Typography/Raw Size/size-20"],
+    "Font Size/Text/text-lg": ["F", "P:Typography/Raw Size/size-18", "P:Typography/Raw Size/size-18", "P:Typography/Raw Size/size-18"],
+    "Font Size/Text/text-md": ["F", "P:Typography/Raw Size/size-16", "P:Typography/Raw Size/size-16", "P:Typography/Raw Size/size-16"],
+    "Font Size/Text/text-sm": ["F", "P:Typography/Raw Size/size-14", "P:Typography/Raw Size/size-14", "P:Typography/Raw Size/size-14"],
+    "Font Size/Text/text-xs": ["F", "P:Typography/Raw Size/size-12", "P:Typography/Raw Size/size-12", "P:Typography/Raw Size/size-12"],
+    "Font Size/Text/text-2xs": ["F", "P:Typography/Raw Size/size-10", "P:Typography/Raw Size/size-10", "P:Typography/Raw Size/size-10"],
+    "Line Height/Heading/heading-xl": ["F", "P:Typography/Raw Line Height/line-height-104", "P:Typography/Raw Line Height/line-height-72", "P:Typography/Raw Line Height/line-height-48"],
+    "Line Height/Heading/heading-lg": ["F", "P:Typography/Raw Line Height/line-height-88", "P:Typography/Raw Line Height/line-height-60", "P:Typography/Raw Line Height/line-height-44"],
+    "Line Height/Heading/heading-md": ["F", "P:Typography/Raw Line Height/line-height-72", "P:Typography/Raw Line Height/line-height-52", "P:Typography/Raw Line Height/line-height-40"],
+    "Line Height/Heading/heading-sm": ["F", "P:Typography/Raw Line Height/line-height-60", "P:Typography/Raw Line Height/line-height-48", "P:Typography/Raw Line Height/line-height-36"],
+    "Line Height/Heading/heading-xs": ["F", "P:Typography/Raw Line Height/line-height-48", "P:Typography/Raw Line Height/line-height-40", "P:Typography/Raw Line Height/line-height-32"],
+    "Line Height/Heading/heading-2xs": ["F", "P:Typography/Raw Line Height/line-height-40", "P:Typography/Raw Line Height/line-height-36", "P:Typography/Raw Line Height/line-height-24"],
+    "Line Height/Text/text-xl": ["F", "P:Typography/Raw Line Height/line-height-30", "P:Typography/Raw Line Height/line-height-28", "P:Typography/Raw Line Height/line-height-28"],
+    "Line Height/Text/text-lg": ["F", "P:Typography/Raw Line Height/line-height-28", "P:Typography/Raw Line Height/line-height-28", "P:Typography/Raw Line Height/line-height-28"],
+    "Line Height/Text/text-md": ["F", "P:Typography/Raw Line Height/line-height-24", "P:Typography/Raw Line Height/line-height-24", "P:Typography/Raw Line Height/line-height-24"],
+    "Line Height/Text/text-sm": ["F", "P:Typography/Raw Line Height/line-height-20", "P:Typography/Raw Line Height/line-height-20", "P:Typography/Raw Line Height/line-height-20"],
+    "Line Height/Text/text-xs": ["F", "P:Typography/Raw Line Height/line-height-18", "P:Typography/Raw Line Height/line-height-18", "P:Typography/Raw Line Height/line-height-18"],
+    "Line Height/Text/text-2xs": ["F", "P:Typography/Raw Line Height/line-height-14", "P:Typography/Raw Line Height/line-height-14", "P:Typography/Raw Line Height/line-height-14"]
+  }
+}

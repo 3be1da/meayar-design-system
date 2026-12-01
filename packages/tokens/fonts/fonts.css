@@ -1,0 +1,38 @@
+/*
+ * MEAYAR fonts
+ *
+ * itf Qomra Arabic is a commercial font and is NOT included in this package.
+ * After buying a web license, put the files next to this stylesheet:
+ *   fonts/qomra/itfQomraArabic-Regular.woff2
+ *   fonts/qomra/itfQomraArabic-Medium.woff2
+ *   fonts/qomra/itfQomraArabic-Bold.woff2
+ * Until then, text falls back to IBM Plex Sans Arabic (SIL Open Font License),
+ * which is the design system's second font mode in Figma.
+ */
+
+@font-face {
+  font-family: "itf Qomra Arabic";
+  src: url("./qomra/itfQomraArabic-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "itf Qomra Arabic";
+  src: url("./qomra/itfQomraArabic-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "itf Qomra Arabic";
+  src: url("./qomra/itfQomraArabic-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* IBM Plex Sans Arabic — install @fontsource/ibm-plex-sans-arabic and import its CSS, or use Google Fonts:
+   https://fonts.google.com/specimen/IBM+Plex+Sans+Arabic */

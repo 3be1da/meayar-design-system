@@ -1,0 +1,147 @@
+/* Modal — Figma "Modal" (429:9166): 384w, p24, r6, shadow-600; icon 48 circle; title Text lg/Medium; gaps 20 / 32 / 12. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-spacing-16);
+  background: color-mix(in srgb, var(--color-neutral-900) 50%, transparent);
+}
+.overlay[data-entering] {
+  animation: fade 150ms ease-out;
+}
+.overlay[data-exiting] {
+  animation: fade 100ms ease-in reverse;
+}
+
+.modal {
+  width: 100%;
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  border-radius: var(--radius-radius-6);
+  background: var(--color-background-surface);
+  box-shadow: var(--shadow-shadow-600);
+  font-family: var(--font-family);
+  color: var(--color-text-primary);
+}
+.modal[data-size='sm'] { max-width: 384px; }
+.modal[data-size='md'] { max-width: 520px; }
+.modal[data-size='lg'] { max-width: 720px; }
+.modal[data-entering] {
+  animation: pop 180ms ease-out;
+}
+
+.dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-32);
+  padding: var(--spacing-spacing-24);
+  outline: none;
+}
+
+.close {
+  all: unset;
+  position: absolute;
+  top: var(--spacing-spacing-16);
+  inset-inline-end: var(--spacing-spacing-16);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-radius-6);
+  color: var(--color-icon-secondary);
+  cursor: pointer;
+}
+.close[data-hovered] {
+  background: var(--color-background-muted);
+  color: var(--color-icon-primary);
+}
+.close[data-focus-visible] {
+  box-shadow: var(--shadow-focus-brand);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-20);
+}
+.dialog[data-layout='horizontal'] .head {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--spacing-spacing-16);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-background-brand-subtle);
+  color: var(--modals-icon-primary);
+}
+.icon[data-tone='danger'] {
+  background: var(--color-background-error-subtle);
+  color: var(--color-text-error);
+}
+
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-8);
+  padding-inline-end: var(--spacing-spacing-32);
+}
+.title {
+  margin: 0;
+  font-size: var(--font-size-text-text-lg);
+  line-height: var(--line-height-text-text-lg);
+  font-weight: 500;
+}
+.description {
+  margin: 0;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+}
+
+.body {
+  margin-top: calc(var(--spacing-spacing-12) * -1);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-12);
+}
+.actions > * {
+  width: 100%;
+}
+.dialog[data-layout='horizontal'] .actions {
+  flex-direction: row;
+  justify-content: flex-end;
+}
+.dialog[data-layout='horizontal'] .actions > * {
+  width: auto;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay[data-entering],
+  .overlay[data-exiting],
+  .modal[data-entering] {
+    animation: none;
+  }
+}

@@ -1,0 +1,167 @@
+/*
+ * TextField — Figma "Input" (272:11808).
+ * Label Text sm/Medium · field 44px, padding 10/12, gap 8, radius 6 · placeholder & value Text sm/Regular ·
+ * helper Text sm/Regular · label→field 4px · field→helper 8px.
+ */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-4);
+  width: 100%;
+  font-family: var(--font-family);
+}
+
+.label {
+  display: inline-flex;
+  gap: var(--spacing-spacing-4);
+  color: var(--input-text-black);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  font-weight: 500;
+}
+
+.required {
+  color: var(--color-red-500);
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-spacing-8);
+  min-height: 44px;
+  padding-block: var(--spacing-spacing-10);
+  padding-inline: var(--spacing-spacing-12);
+  border: 1px solid var(--input-border-default);
+  border-radius: var(--input-radius-6);
+  background: var(--input-background-white);
+  color: var(--input-icon-black);
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.control[data-multiline] {
+  align-items: flex-start;
+}
+
+.control[data-hovered] {
+  border-color: var(--input-border-function);
+}
+
+.control[data-focus-within] {
+  border-color: var(--input-border-focused);
+  box-shadow: var(--shadow-focus-brand);
+}
+
+.field[data-invalid] .control {
+  border-color: var(--input-border-error);
+}
+
+.field[data-invalid] .control[data-focus-within] {
+  box-shadow: 0 0 0 2px var(--color-base-white), 0 0 0 4px var(--input-border-error);
+}
+
+.field[data-disabled] .control {
+  border-color: var(--input-border-disabled);
+  color: var(--input-icon-disabled);
+  cursor: not-allowed;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--input-text-black);
+  font: inherit;
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  resize: vertical;
+}
+
+.input::placeholder {
+  color: var(--input-text-placeholder);
+  opacity: 1;
+}
+
+.input[data-disabled] {
+  color: var(--input-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Phone numbers, emails, URLs and card numbers read left-to-right even in Arabic */
+.input[type='tel'],
+.input[type='email'],
+.input[type='url'] {
+  direction: ltr;
+  text-align: end;
+}
+:global([dir='ltr']) .input[type='tel'],
+:global([dir='ltr']) .input[type='email'],
+:global([dir='ltr']) .input[type='url'] {
+  text-align: start;
+}
+
+.affix {
+  color: var(--input-text-text-left);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  white-space: nowrap;
+}
+
+.iconStart {
+  color: var(--input-icon-black);
+}
+.iconEnd {
+  color: var(--input-icon-secondary-icon);
+}
+.field[data-disabled] .iconStart,
+.field[data-disabled] .iconEnd {
+  color: var(--input-icon-disabled);
+}
+
+.action {
+  all: unset;
+  display: inline-grid;
+  place-items: center;
+  color: var(--input-icon-secondary-icon);
+  border-radius: var(--radius-radius-4);
+  cursor: pointer;
+}
+.action[data-hovered] {
+  color: var(--input-icon-black);
+}
+.action[data-focus-visible] {
+  box-shadow: var(--shadow-focus-brand);
+}
+.action[data-disabled] {
+  color: var(--input-icon-disabled);
+  cursor: not-allowed;
+}
+
+.description,
+.error {
+  margin-top: var(--spacing-spacing-4);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+}
+
+.description {
+  color: var(--input-text-helper);
+}
+.field[data-disabled] .description {
+  color: var(--input-text-disabled);
+}
+
+.error {
+  color: var(--input-text-error-helper);
+}
+
+/* When the error shows, it replaces the helper (Figma shows one line under the field) */
+.field[data-invalid] .description {
+  display: none;
+}

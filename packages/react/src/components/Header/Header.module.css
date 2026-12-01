@@ -1,0 +1,157 @@
+/* Header — Figma "Header" (550:17519). Desktop: p20/80, nav row p10/80/20, buttons 40×40 r4 on Primary-SY/400.
+   Bar Primary-SY/500. Mobile (402w): 94px bar, logo + 40px menu button. */
+
+.header {
+  container-type: inline-size;
+  position: relative;
+  font-family: var(--font-family);
+  --_px: clamp(16px, 4.6cqi, 80px);
+}
+
+.skip {
+  position: absolute;
+  z-index: 100;
+  top: 8px;
+  inset-inline-start: 8px;
+  padding: var(--spacing-spacing-8) var(--spacing-spacing-16);
+  border-radius: var(--radius-radius-4);
+  background: var(--color-background-surface);
+  color: var(--color-text-brand);
+  font-weight: 500;
+  font-size: var(--font-size-text-text-sm);
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+  box-shadow: var(--shadow-focus-brand);
+  outline: none;
+}
+
+.logoRow {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-spacing-20) var(--_px);
+  background: var(--color-background-surface);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-spacing-24);
+  min-height: 74px;
+  padding: var(--spacing-spacing-12) var(--_px);
+  background: var(--color-primary-sy-500);
+}
+.header[data-variant='inline'] .bar {
+  min-height: 90px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-radius-4);
+  color: inherit;
+  outline: none;
+}
+.logo[data-focus-visible] {
+  box-shadow: 0 0 0 2px var(--color-primary-sy-500), 0 0 0 4px var(--color-base-white);
+}
+.logo :is(img, svg) {
+  display: block;
+  height: 54px;
+  width: auto;
+}
+.barLogo .logo {
+  color: var(--color-base-white);
+}
+
+.nav {
+  flex: 1;
+  min-width: 0;
+}
+.header[data-variant='stacked'] .nav {
+  margin-inline-end: auto;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-spacing-12);
+  flex-shrink: 0;
+}
+.iconBtn {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-radius-4);
+  background: var(--color-primary-sy-400);
+  color: var(--color-base-white);
+  cursor: pointer;
+}
+.iconBtn[data-hovered] {
+  background: var(--color-primary-sy-300);
+}
+.iconBtn[data-focus-visible] {
+  box-shadow: 0 0 0 2px var(--color-primary-sy-500), 0 0 0 4px var(--color-base-white);
+}
+.menuBtn {
+  width: 44px;
+  height: 44px;
+}
+
+.mobileOnly {
+  display: none;
+}
+
+@container (max-width: 1199px) {
+  .logoRow {
+    display: none;
+  }
+  .nav,
+  .desktopOnly {
+    display: none;
+  }
+  .mobileOnly {
+    display: flex;
+  }
+  .bar,
+  .header[data-variant='inline'] .bar {
+    justify-content: space-between;
+    min-height: 72px;
+  }
+  .logo :is(img, svg) {
+    height: 44px;
+  }
+}
+
+/* Drawer content */
+.drawerBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-24);
+}
+.drawerTools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-8);
+  padding-top: var(--spacing-spacing-16);
+  border-top: 1px solid var(--color-border-subtle);
+}
+.drawerBtn {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-spacing-12);
+  min-height: 44px;
+  padding: 0 var(--spacing-spacing-12);
+  border-radius: var(--radius-radius-6);
+  color: var(--color-text-primary);
+  font-family: var(--font-family);
+  font-size: var(--font-size-text-text-md);
+  cursor: pointer;
+}
+.drawerBtn[data-hovered] { background: var(--color-background-muted); }
+.drawerBtn[data-focus-visible] { box-shadow: inset 0 0 0 2px var(--color-border-focus); }

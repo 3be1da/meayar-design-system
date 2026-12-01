@@ -1,0 +1,87 @@
+/* Dropdown Menu — Figma "Dropdown Menu" (2029:1097): 248w, p4 g2 r8, shadow-300; items 36px p8/12 g10 r4 Text sm/Regular. */
+
+.popover {
+  min-width: max(248px, var(--trigger-width));
+  max-height: var(--visual-viewport-height);
+  overflow: auto;
+  border: 1px solid var(--dropdown-menu-border-menu);
+  border-radius: var(--radius-radius-8);
+  background: var(--dropdown-menu-background-menu);
+  box-shadow: var(--shadow-shadow-300);
+  font-family: var(--font-family);
+  outline: none;
+}
+.popover[data-entering] {
+  animation: pop 120ms ease-out;
+}
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-spacing-2);
+  padding: var(--spacing-spacing-4);
+  outline: none;
+}
+.header {
+  padding: var(--spacing-spacing-8) var(--spacing-spacing-12);
+  color: var(--dropdown-menu-text-meta);
+  font-size: var(--font-size-text-text-xs);
+  line-height: var(--line-height-text-text-xs);
+  font-weight: 500;
+  border-bottom: 1px solid var(--dropdown-menu-color-separator);
+  margin-bottom: var(--spacing-spacing-4);
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-spacing-10);
+  min-height: 36px;
+  padding: var(--spacing-spacing-8) var(--spacing-spacing-12);
+  border-radius: var(--radius-radius-4);
+  color: var(--dropdown-menu-text-item);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  cursor: pointer;
+  outline: none;
+}
+.item[data-focused] {
+  background: var(--dropdown-menu-background-item-hover);
+}
+.item[data-focus-visible] {
+  box-shadow: inset 0 0 0 2px var(--color-border-focus);
+}
+.icon {
+  color: var(--dropdown-menu-icon-item);
+}
+.item[data-destructive] {
+  color: var(--dropdown-menu-text-destructive);
+}
+.item[data-destructive] .icon {
+  color: var(--dropdown-menu-icon-destructive);
+}
+.item[data-disabled] {
+  color: var(--dropdown-menu-text-disabled);
+  cursor: not-allowed;
+}
+.item[data-disabled] .icon {
+  color: var(--dropdown-menu-icon-disabled);
+}
+.text {
+  flex: 1;
+  min-width: 0;
+}
+.shortcut {
+  color: var(--dropdown-menu-text-meta);
+  font-size: var(--font-size-text-text-xs);
+}
+.separator {
+  height: 1px;
+  margin: var(--spacing-spacing-4) 0;
+  background: var(--dropdown-menu-color-separator);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

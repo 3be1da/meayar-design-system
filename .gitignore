@@ -1,0 +1,8 @@
+node_modules
+dist
+storybook-static
+*.log
+.DS_Store
+packages/tokens/fonts/qomra/*.woff2
+dist-single
+apps/docs/src/generated

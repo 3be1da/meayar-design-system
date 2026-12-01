@@ -1,0 +1,65 @@
+/* Rating — Figma "Rating" (2027:1059): stars 24 (MD) / 16 (SM) g2, value Text md/Medium, count Text md/Regular. */
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-spacing-8);
+  font-family: var(--font-family);
+}
+.input {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.label {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+  font-weight: 500;
+}
+.stars {
+  display: inline-flex;
+  gap: var(--spacing-spacing-2);
+}
+.filled {
+  color: var(--rating-icon-filled);
+}
+.empty {
+  color: var(--rating-icon-empty);
+}
+.star {
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-radius-4);
+  cursor: pointer;
+  outline: none;
+  transition: transform 100ms;
+}
+.star[data-hovered] {
+  transform: scale(1.12);
+}
+.star[data-focus-visible] {
+  box-shadow: var(--shadow-focus-brand);
+}
+.star[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.extras {
+  display: inline-flex;
+  gap: var(--spacing-spacing-4);
+  font-size: var(--font-size-text-text-md);
+  line-height: var(--line-height-text-text-md);
+}
+.rating[data-size='sm'] .extras {
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+}
+.value {
+  color: var(--rating-text-value);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.count {
+  color: var(--rating-text-count);
+}

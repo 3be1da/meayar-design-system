@@ -1,0 +1,83 @@
+/* Tag — Figma "Tag" (316:22335). Sizes: Large 28 (4/12, Text xs/Medium), Medium 24 (2/10), Small 20 (0/8). */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-spacing-2);
+  height: var(--_h);
+  padding-inline: var(--_px);
+  border: 1px solid var(--_border, transparent);
+  border-radius: var(--radius-radius-4);
+  background: var(--_bg, transparent);
+  color: var(--_fg);
+  font-family: var(--font-family);
+  font-size: var(--font-size-text-text-xs);
+  line-height: var(--line-height-text-text-xs);
+  font-weight: 400;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.tag[data-size='lg'] {
+  --_h: 28px;
+  --_px: var(--spacing-spacing-12);
+  gap: var(--spacing-spacing-4);
+  font-weight: 500;
+}
+.tag[data-size='md'] {
+  --_h: 24px;
+  --_px: var(--spacing-spacing-10);
+}
+.tag[data-size='sm'] {
+  --_h: 20px;
+  --_px: var(--spacing-spacing-8);
+}
+
+.label {
+  padding-inline: 2px;
+}
+
+.remove {
+  all: unset;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-radius-2);
+  cursor: pointer;
+  opacity: 0.8;
+}
+.remove[data-hovered] {
+  opacity: 1;
+}
+.remove[data-focus-visible] {
+  box-shadow: var(--shadow-focus-brand);
+}
+
+/* ---------- Filled: solid background, white text ---------- */
+.tag[data-hierarchy='filled'] {
+  --_fg: var(--tags-text-white);
+}
+.tag[data-hierarchy='filled'][data-color='gray'] { --_bg: var(--tags-background-gray-filled); }
+.tag[data-hierarchy='filled'][data-color='primary'] { --_bg: var(--tags-background-primary-filled); }
+.tag[data-hierarchy='filled'][data-color='green'] { --_bg: var(--tags-background-green-filled); }
+.tag[data-hierarchy='filled'][data-color='red'] { --_bg: var(--tags-background-red-filled); }
+.tag[data-hierarchy='filled'][data-color='yellow'] { --_bg: var(--tags-background-yellow-filled); --_fg: var(--color-yellow-800); } /* white text was 1.9:1 */
+.tag[data-hierarchy='filled'][data-color='gold'] { --_bg: var(--tags-background-gold-filled); --_fg: var(--color-secondary-sy-900); } /* white text was 2.4:1 */
+.tag[data-hierarchy='filled'][data-color='blue'] { --_bg: var(--tags-background-blue-filled); }
+
+/* ---------- Secondary: tinted background ---------- */
+.tag[data-hierarchy='secondary'][data-color='gray'] { --_bg: var(--tags-background-gray-secondary); --_fg: var(--color-text-secondary); }
+.tag[data-hierarchy='secondary'][data-color='primary'] { --_bg: var(--tags-background-primary-secondary); --_fg: var(--tags-text-primary-filled); }
+.tag[data-hierarchy='secondary'][data-color='green'] { --_bg: var(--tags-background-green-secondary); --_fg: var(--tags-text-green-secondary-outlined); }
+.tag[data-hierarchy='secondary'][data-color='red'] { --_bg: var(--tags-background-red-secondary); --_fg: var(--tags-text-red-secondary-outlined); }
+.tag[data-hierarchy='secondary'][data-color='yellow'] { --_bg: var(--tags-background-yellow-secondary); --_fg: var(--tags-text-yellow-secondary); }
+.tag[data-hierarchy='secondary'][data-color='gold'] { --_bg: var(--tags-background-gold-secondary); --_fg: var(--tags-text-gold-secondary-outlined); }
+.tag[data-hierarchy='secondary'][data-color='blue'] { --_bg: var(--tags-background-blue-secondary); --_fg: var(--tags-text-blue-secondary-outlined); }
+
+/* ---------- Outlined: border only ---------- */
+.tag[data-hierarchy='outlined'][data-color='gray'] { --_border: var(--tags-border-gray-outlined); --_fg: var(--color-text-secondary); }
+.tag[data-hierarchy='outlined'][data-color='primary'] { --_border: var(--tags-border-primary-outlined); --_fg: var(--tags-text-primary-filled); }
+.tag[data-hierarchy='outlined'][data-color='green'] { --_border: var(--tags-border-green-outlined); --_fg: var(--tags-text-green-secondary-outlined); }
+.tag[data-hierarchy='outlined'][data-color='red'] { --_border: var(--tags-border-red-outlined); --_fg: var(--tags-text-red-secondary-outlined); }
+.tag[data-hierarchy='outlined'][data-color='yellow'] { --_border: var(--tags-border-yellow-outlined); --_fg: var(--tags-text-yellow-outlined); }
+.tag[data-hierarchy='outlined'][data-color='gold'] { --_border: var(--tags-border-gold-outlined); --_fg: var(--tags-text-gold-secondary-outlined); }
+.tag[data-hierarchy='outlined'][data-color='blue'] { --_border: var(--tags-border-blue-outlined); --_fg: var(--tags-text-blue-secondary-outlined); }

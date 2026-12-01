@@ -1,0 +1,82 @@
+/* Official Banner — Figma "Official Banner" (2035:136): strip p8/32 g8 Text xs; panel p24/32 g48; 40px icon circles; Text sm. */
+
+.banner {
+  width: 100%;
+  background: var(--official-banner-background-strip);
+  color: var(--official-banner-text-default);
+  font-family: var(--font-family);
+}
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-spacing-8);
+  padding: var(--spacing-spacing-8) var(--spacing-spacing-32);
+  font-size: var(--font-size-text-text-xs);
+  line-height: var(--line-height-text-text-xs);
+}
+.toggle {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-spacing-4);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  border-radius: var(--radius-radius-2);
+}
+.toggle[data-focus-visible] {
+  outline: 2px solid var(--official-banner-text-link);
+  outline-offset: 2px;
+}
+.chevron {
+  transition: transform 150ms;
+}
+.banner[data-expanded] .chevron {
+  transform: rotate(180deg);
+}
+.panel {
+  background: var(--official-banner-background-panel);
+}
+.items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--spacing-spacing-24) var(--spacing-spacing-48);
+  padding: var(--spacing-spacing-24) var(--spacing-spacing-32);
+}
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-spacing-12);
+}
+.itemIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--official-banner-background-icon);
+  color: var(--official-banner-icon-default);
+}
+.itemTitle,
+.itemBody {
+  margin: 0;
+  font-size: var(--font-size-text-text-sm);
+  line-height: var(--line-height-text-text-sm);
+}
+.itemTitle {
+  font-weight: 500;
+  margin-bottom: var(--spacing-spacing-4);
+}
+.itemBody {
+  color: var(--official-banner-text-secondary);
+}
+
+@media (max-width: 767px) {
+  .strip,
+  .items {
+    padding-inline: var(--spacing-spacing-16);
+  }
+}

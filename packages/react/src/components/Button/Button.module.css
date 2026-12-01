@@ -1,0 +1,240 @@
+/*
+ * Button — values from Figma "Button" (158:966).
+ * Each color × hierarchy sets private --_ variables; states only swap which variable is used.
+ */
+
+.button {
+  --_bg: transparent;
+  --_bg-hover: var(--_bg);
+  --_bg-focus: var(--_bg);
+  --_fg: currentColor;
+  --_fg-hover: var(--_fg);
+  --_border: transparent;
+  --_border-hover: var(--_border);
+  --_border-focus: var(--_border-hover);
+  --_bg-disabled: var(--_bg);
+  --_fg-disabled: var(--_fg);
+  --_border-disabled: var(--_border);
+  --_focus-ring: var(--shadow-focus-brand);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--_h);
+  padding-inline: var(--_px);
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--font-family);
+  font-size: var(--_fs);
+  line-height: var(--_lh);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.button[data-hovered] {
+  background: var(--_bg-hover);
+  color: var(--_fg-hover);
+  border-color: var(--_border-hover);
+}
+
+.button[data-pressed] {
+  background: var(--_bg-hover);
+}
+
+.button[data-focus-visible] {
+  background: var(--_bg-focus);
+  border-color: var(--_border-focus);
+  box-shadow: var(--_focus-ring);
+}
+
+.button[data-disabled] {
+  background: var(--_bg-disabled);
+  color: var(--_fg-disabled);
+  border-color: var(--_border-disabled);
+  cursor: not-allowed;
+}
+
+.button[data-pending] {
+  cursor: progress;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_gap);
+}
+
+.label {
+  padding-inline: 2px;
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+.pending {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Sizes ---------- */
+
+.button[data-size='xl'] {
+  --_h: 60px;
+  --_px: var(--spacing-spacing-24);
+  --_gap: var(--spacing-spacing-12);
+  --_radius: var(--button-radius-6);
+  --_fs: var(--font-size-text-text-lg);
+  --_lh: var(--line-height-text-text-lg);
+}
+.button[data-size='lg'] {
+  --_h: 48px;
+  --_px: var(--spacing-spacing-20);
+  --_gap: var(--spacing-spacing-10);
+  --_radius: var(--button-radius-6);
+  --_fs: var(--font-size-text-text-md);
+  --_lh: var(--line-height-text-text-md);
+}
+.button[data-size='md'] {
+  --_h: 44px;
+  --_px: var(--spacing-spacing-16);
+  --_gap: var(--spacing-spacing-8);
+  --_radius: var(--button-radius-6);
+  --_fs: var(--font-size-text-text-md);
+  --_lh: var(--line-height-text-text-md);
+}
+.button[data-size='sm'] {
+  --_h: 32px;
+  --_px: var(--spacing-spacing-12);
+  --_gap: var(--spacing-spacing-8);
+  --_radius: var(--button-radius-6);
+  --_fs: var(--font-size-text-text-sm);
+  --_lh: var(--line-height-text-text-sm);
+}
+.button[data-size='xs'] {
+  --_h: 26px;
+  --_px: var(--spacing-spacing-10);
+  --_gap: var(--spacing-spacing-6);
+  --_radius: var(--button-radius-4);
+  --_fs: var(--font-size-text-text-xs);
+  --_lh: var(--line-height-text-text-xs);
+}
+
+/* Icon only: square, sizes from Figma (XL 60/r10, LG 48, MD 40, SM 32, XS 24) */
+.button[data-icon-only] {
+  width: var(--_h);
+  padding: 0;
+}
+.button[data-icon-only][data-size='xl'] {
+  --_radius: var(--button-radius-10);
+}
+.button[data-icon-only][data-size='md'] {
+  --_h: 40px;
+}
+.button[data-icon-only][data-size='xs'] {
+  --_h: 24px;
+}
+
+/* Link hierarchy has no box: hug the text */
+.button[data-hierarchy='link'] {
+  height: auto;
+  padding-inline: 0;
+  border-radius: var(--radius-radius-4);
+}
+.button[data-hierarchy='link'][data-hovered] .label {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Brand ---------- */
+
+.button[data-color='brand'][data-hierarchy='primary'] {
+  --_bg: var(--button-background-brand-primary-default);
+  --_bg-hover: var(--button-background-brand-primary-hover);
+  --_fg: var(--button-text-white-text);
+  --_bg-disabled: var(--button-background-brand-primary-disabled);
+  --_fg-disabled: var(--button-text-brand-primary-disabled);
+}
+
+.button[data-color='brand'][data-hierarchy='secondary'] {
+  --_bg: var(--button-background-brand-secondary-default);
+  --_bg-hover: var(--button-background-brand-secondary-hover);
+  --_fg: var(--button-text-brand-primary-default);
+  --_bg-disabled: var(--button-background-brand-secondary-disabled);
+  --_fg-disabled: var(--button-text-brand-secondary-disabled);
+}
+
+.button[data-color='brand'][data-hierarchy='outlined'] {
+  --_border: var(--button-border-brand-outlined-default);
+  --_bg-hover: var(--button-background-brand-outlined-hover);
+  --_bg-focus: var(--button-background-brand-outlined-focused);
+  --_fg: var(--button-text-brand-primary-default);
+  --_border-disabled: var(--button-border-brand-outlined-disabled);
+  --_fg-disabled: var(--button-text-brand-primary-disabled);
+}
+
+.button[data-color='brand'][data-hierarchy='link'] {
+  --_fg: var(--button-text-brand-primary-default);
+  --_bg-focus: var(--button-background-brand-link-focused);
+  --_fg-disabled: var(--button-text-brand-primary-disabled);
+}
+
+/* ---------- Gray ---------- */
+
+.button[data-color='gray'] {
+  --_focus-ring: var(--shadow-focus-neutral);
+}
+
+.button[data-color='gray'][data-hierarchy='primary'] {
+  --_bg: var(--button-background-gray-primary-default);
+  --_bg-hover: var(--button-background-gray-primary-hover);
+  --_fg: var(--button-text-white-text);
+  --_bg-disabled: var(--button-background-gray-primary-disabled);
+  --_fg-disabled: var(--button-text-gray-primary-disabled);
+}
+
+.button[data-color='gray'][data-hierarchy='secondary'] {
+  --_bg: var(--button-background-gray-secondary-default);
+  --_bg-hover: var(--button-background-gray-secondary-hover);
+  --_bg-focus: var(--button-icon-white);
+  --_fg: var(--button-text-gray-secondary-default);
+  --_fg-hover: var(--button-text-gray-secondary-hover);
+  --_bg-disabled: var(--button-background-gray-outlined-hover);
+  --_fg-disabled: var(--button-text-gray-secondary-disabled);
+}
+
+.button[data-color='gray'][data-hierarchy='outlined'] {
+  --_border: var(--button-border-gray-outlined-default);
+  --_border-hover: var(--button-border-gray-outlined-hover);
+  --_bg-hover: var(--button-background-gray-outlined-hover);
+  --_bg-focus: var(--button-background-gray-outlined-focused);
+  --_fg: var(--button-text-gray-outlined-default);
+  --_fg-hover: var(--button-text-gray-outlined-hover);
+  --_border-disabled: var(--button-border-gray-outlined-disabled);
+  --_fg-disabled: var(--button-text-gray-outlined-disabled);
+}
+
+.button[data-color='gray'][data-hierarchy='link'] {
+  --_fg: var(--button-text-gray-link-default);
+  --_fg-hover: var(--button-text-gray-link-hover);
+  --_bg-focus: var(--button-background-gray-outlined-link);
+  --_fg-disabled: var(--button-text-gray-link-disabled);
+}
