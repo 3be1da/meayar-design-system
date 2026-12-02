@@ -14,6 +14,7 @@ docker/nginx.conf           ← إعداد الخادم داخل حاوية Dock
 Dockerfile                  ← بناء صورة التوثيق
 docker-compose.yml          ← التشغيل بأمر واحد
 example.env                 ← إعدادات Docker (انسخه إلى .env)
+deploy.sh, redeploy.sh      ← النشر على سيرفر مع nginx (بدون Docker)
 ```
 
 ## التشغيل
@@ -38,6 +39,34 @@ pnpm build            # يبني التوكنز ثم المكتبة إلى dist/
 - **جداول الخصائص** تُولَّد تلقائياً من تعليقات TypeScript في المكونات (`scripts/gen-props.mjs`).
 - الروابط بالشكل `#button` و`#colors`، فيعمل الموقع كملفات ثابتة على أي استضافة دون إعداد خادم.
 
+
+## النشر على سيرفر (VPS) بدون Docker
+
+السكربتان `deploy.sh` و`redeploy.sh` يبنيان موقع التوثيق على السيرفر نفسه ويقدّمانه عبر nginx. شهادة HTTPS من Cloudflare، فـ nginx يستمع على المنفذ 80. يعملان على Debian وUbuntu، ويحتاجان صلاحية root.
+
+**أول مرة:**
+```bash
+git clone git@github.com:3be1da/meayar-design-system.git
+cd meayar-design-system
+sudo ./deploy.sh docs.example.com
+```
+يثبّت nginx وNode.js وpnpm إذا لم تكن موجودة، ويبني المكتبة، ويشغّل الاختبارات، ويبني الموقع. بعدها ينشر البناء في `/var/www/meayar/current`، ويكتب إعداد nginx في `/etc/nginx/sites-available/meayar`، ويتأكد أن الموقع يرد.
+
+**عند وجود تعديلات جديدة:**
+```bash
+sudo ./redeploy.sh             # يسحب آخر commits من main، ويبني، وينشر
+sudo ./redeploy.sh --force     # يعيد البناء حتى لو لا توجد commits جديدة
+sudo ./redeploy.sh --rollback  # يرجع النسخة السابقة فوراً، بدون بناء
+sudo ./redeploy.sh --list      # النسخ المحفوظة (آخر 5)
+```
+النسخة الجديدة لا تصير live إلا بعد أن ينجح البناء والاختبارات. إذا فشلت أي خطوة، يبقى الموقع على النسخة الحالية.
+
+**إعداد Cloudflare:** أضف سجل A للدومين يشير إلى IP السيرفر مع تفعيل Proxy (الغيمة البرتقالية)، واختر وضع SSL ‏**Flexible**، وفعّل **Always Use HTTPS**. إذا أردت وضع **Full (strict)**، أنشئ Origin Certificate من Cloudflare ومرّر مساره:
+```bash
+sudo ORIGIN_CERT=/etc/ssl/cloudflare/origin.pem ORIGIN_KEY=/etc/ssl/cloudflare/origin.key ./deploy.sh docs.example.com
+```
+
+إعدادات اختيارية: `RUN_TESTS=0` لتخطي الاختبارات، و`KEEP_RELEASES=5`، و`GIT_BRANCH=main`. يحفظ `deploy.sh` إعداداته في `/etc/meayar/deploy.env`، ويقرؤها `redeploy.sh` من هناك.
 
 ## النشر بـ Docker
 
