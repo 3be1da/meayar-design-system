@@ -3,6 +3,6 @@
   fill: currentColor;
 }
 
-:global([dir='rtl']) .flip {
+.flip:dir(rtl) {
   transform: scaleX(-1);
 }

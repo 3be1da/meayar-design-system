@@ -117,12 +117,12 @@
 .arrow {
   transition: transform 150ms;
 }
-:global([dir='ltr']) .arrow {
+.arrow:dir(ltr) {
   transform: scaleX(-1);
 }
 .card[data-interactive]:hover .arrow {
   transform: translateX(-3px);
 }
-:global([dir='ltr']) .card[data-interactive]:hover .arrow {
+.card[data-interactive]:hover .arrow:dir(ltr) {
   transform: scaleX(-1) translateX(-3px);
 }

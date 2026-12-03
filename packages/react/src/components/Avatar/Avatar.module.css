@@ -65,7 +65,7 @@
   translate: 15% 15%;
 }
 
-:global([dir='rtl']) .status {
+.status:dir(rtl) {
   translate: -15% 15%;
 }
 

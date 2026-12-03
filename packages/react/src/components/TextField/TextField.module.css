@@ -100,9 +100,10 @@
   direction: ltr;
   text-align: end;
 }
-:global([dir='ltr']) .input[type='tel'],
-:global([dir='ltr']) .input[type='email'],
-:global([dir='ltr']) .input[type='url'] {
+/* The input itself is always LTR, so read the reading direction from the field */
+.field:dir(ltr) .input[type='tel'],
+.field:dir(ltr) .input[type='email'],
+.field:dir(ltr) .input[type='url'] {
   text-align: start;
 }
 
