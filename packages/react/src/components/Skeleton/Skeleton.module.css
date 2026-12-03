@@ -11,7 +11,7 @@
 .block[data-light] {
   background: var(--skeleton-background-block-light);
 }
-:global([dir='rtl']) .block {
+.block:dir(rtl) {
   animation-direction: reverse;
 }
 .circle {

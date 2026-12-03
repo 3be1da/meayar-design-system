@@ -37,12 +37,12 @@
   animation: var(--_slide) 160ms ease-in reverse;
 }
 /* Physical slide direction from logical side + reading direction */
-:global([dir='rtl']) .panel[data-side='start'],
-:global([dir='ltr']) .panel[data-side='end'] {
+.panel[data-side='start']:dir(rtl),
+.panel[data-side='end']:dir(ltr) {
   --_slide: fromRight;
 }
-:global([dir='ltr']) .panel[data-side='start'],
-:global([dir='rtl']) .panel[data-side='end'] {
+.panel[data-side='start']:dir(ltr),
+.panel[data-side='end']:dir(rtl) {
   --_slide: fromLeft;
 }
 

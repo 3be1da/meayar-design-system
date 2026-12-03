@@ -51,7 +51,7 @@
   inset: 0;
   transform: rotate(-90deg);
 }
-:global([dir='rtl']) .circle svg {
+.circle svg:dir(rtl) {
   transform: rotate(-90deg) scaleY(-1);
 }
 .circleTrack {
